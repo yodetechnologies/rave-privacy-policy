@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -25,7 +26,6 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -41,7 +41,11 @@
 
     a { color: var(--purple-dark); text-underline-offset: .2em; }
     a:hover { color: var(--purple); }
-    a:focus-visible { outline: 3px solid #aa9aff; outline-offset: 3px; border-radius: 4px; }
+    a:focus-visible {
+      outline: 3px solid #aa9aff;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     .site-header {
       width: min(1120px, calc(100% - 40px));
@@ -53,7 +57,14 @@
       gap: 24px;
     }
 
-    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
     .brand-mark {
       width: 42px;
       height: 42px;
@@ -67,8 +78,20 @@
       font-weight: 800;
       letter-spacing: -.08em;
     }
-    .brand-name { display: block; font-size: 15px; font-weight: 800; letter-spacing: .19em; }
-    .brand-caption { display: block; color: var(--muted); font-size: 11px; letter-spacing: .02em; }
+
+    .brand-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .19em;
+    }
+
+    .brand-caption {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .02em;
+    }
 
     .header-link {
       color: #45495a;
@@ -77,7 +100,10 @@
       font-weight: 650;
     }
 
-    .page { width: min(1120px, calc(100% - 40px)); margin: 18px auto 72px; }
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 18px auto 72px;
+    }
 
     .hero {
       position: relative;
@@ -89,8 +115,473 @@
       background: linear-gradient(122deg, #171727 0%, #252044 54%, #3b2e67 100%);
       box-shadow: var(--shadow);
     }
-    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
-    .hero::before { width: 320px; height: 320px; right: -110px; top: -175px; background: rgba(161, 139, 255, .16); }
-    .hero::after { width: 190px; height: 190px; right: 130px; bottom: -150px; background: rgba(238, 190, 91, .12); }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -110px;
+      top: -175px;
+      background: rgba(161, 139, 255, .16);
+    }
+
+    .hero::after {
+      width: 190px;
+      height: 190px;
+      right: 130px;
+      bottom: -150px;
+      background: rgba(238, 190, 91, .12);
+    }
+
     .hero-content { position: relative; z-index: 1; max-width: 720px; }
-    .eyebrow { margin: 0 0 13px; color: #cbbfff; font-size: 11px; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow {
+      margin: 0 0 13px;
+      color: #cbbfff;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 7vw, 62px);
+      line-height: 1.06;
+      letter-spacing: -.055em;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 19px 0 0;
+      color: #e1deef;
+      font-size: clamp(15px, 2vw, 18px);
+    }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+    .pill {
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      color: #eeebff;
+      background: rgba(255,255,255,.07);
+      font-size: 12px;
+    }
+
+    .pill strong { color: #ffd783; font-weight: 700; }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .toc, .policy {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 12px 38px rgba(27, 24, 59, .045);
+    }
+
+    .toc { position: sticky; top: 20px; padding: 21px 17px; }
+
+    .toc-title {
+      margin: 0 0 13px;
+      color: #878b99;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 3px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li { counter-increment: toc; }
+
+    .toc a {
+      display: flex;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      color: #4f5362;
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      color: #9a8ce3;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .toc a:hover { color: var(--purple-dark); background: var(--soft-purple); }
+
+    .contact-card {
+      margin-top: 19px;
+      padding: 14px;
+      border: 1px solid #eeebff;
+      border-radius: 14px;
+      background: #faf9ff;
+    }
+
+    .contact-card strong { display: block; margin-bottom: 4px; font-size: 12px; }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .contact-card a { font-weight: 700; overflow-wrap: anywhere; }
+
+    .policy { padding: clamp(23px, 4vw, 46px); }
+
+    .intro-note {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      margin: 0 0 30px;
+      padding: 16px 18px;
+      border: 1px solid #ebe8ff;
+      border-radius: 15px;
+      color: #424258;
+      background: #f7f5ff;
+      font-size: 13px;
+    }
+
+    .intro-note .spark {
+      flex: 0 0 auto;
+      color: var(--gold);
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .intro-note p { margin: 0; }
+
+    .policy section {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .policy section:first-of-type { border-top: 0; padding-top: 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .section-number {
+      color: #9989eb;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .policy p { margin: 9px 0; color: #555969; font-size: 14px; }
+    .policy h3 { margin: 19px 0 5px; color: #292b38; font-size: 14px; }
+
+    .policy ul {
+      margin: 9px 0 12px;
+      padding-left: 21px;
+      color: #555969;
+      font-size: 14px;
+    }
+
+    .policy li { margin: 5px 0; padding-left: 3px; }
+    .service-list { display: grid; gap: 10px; margin: 14px 0; }
+
+    .service {
+      padding: 14px 16px;
+      border: 1px solid #ececf2;
+      border-radius: 13px;
+      background: #fdfdff;
+    }
+
+    .service strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #303241;
+      font-size: 13px;
+    }
+
+    .service p { margin: 0; font-size: 13px; }
+    .policy a { overflow-wrap: anywhere; }
+
+    .updated {
+      margin-top: 30px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+      color: #858997;
+      font-size: 11px;
+    }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 25px 4px 0;
+      color: #7b7f8e;
+      font-size: 11px;
+    }
+
+    .site-footer a {
+      color: #5e50b8;
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    @media (max-width: 760px) {
+      .site-header, .page { width: min(100% - 28px, 620px); }
+      .site-header { min-height: 72px; }
+      .page { margin-top: 12px; }
+      .hero { border-radius: 22px; }
+      .content-layout { grid-template-columns: 1fr; gap: 14px; }
+      .toc { position: static; padding: 16px; }
+      .toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+      .contact-card { margin-top: 13px; }
+      .policy { border-radius: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .header-link { font-size: 12px; }
+      .brand-caption { font-size: 10px; }
+      .toc ol { grid-template-columns: 1fr; }
+      .site-footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Rave Music privacy policy home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>
+        <span class="brand-name">RAVE</span>
+        <span class="brand-caption">Music by Yode Technologies</span>
+      </span>
+    </a>
+    <a class="header-link" href="mailto:yodetechnologies@gmail.com">
+      Contact privacy team <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="eyebrow">Privacy · Transparency · Control</p>
+        <h1 id="page-title">Privacy Policy</h1>
+        <p class="hero-copy">
+          A clear guide to how Rave Music handles your information when you play local music, use online search, sign in, or choose Premium.
+        </p>
+        <div class="hero-meta">
+          <span class="pill">Effective <strong>December 24, 2026</strong></span>
+          <span class="pill">Published by <strong>Yode Technologies</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-layout">
+      <nav class="toc" aria-label="Policy contents">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#overview">About this policy</a></li>
+          <li><a href="#information">Information Rave uses</a></li>
+          <li><a href="#use">How information is used</a></li>
+          <li><a href="#sharing">When information is shared</a></li>
+          <li><a href="#retention">Storage and retention</a></li>
+          <li><a href="#choices">Your choices and requests</a></li>
+          <li><a href="#children">Children’s privacy</a></li>
+          <li><a href="#international">International processing</a></li>
+          <li><a href="#changes">Policy changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+        <div class="contact-card">
+          <strong>Questions about your data?</strong>
+          <p>
+            Email Yode Technologies at
+            <a href="mailto:yodetechnologies@gmail.com">yodetechnologies@gmail.com</a>.
+          </p>
+        </div>
+      </nav>
+
+      <article class="policy">
+        <div class="intro-note">
+          <span class="spark" aria-hidden="true">✦</span>
+          <p>
+            <strong>Your music stays on your device.</strong>
+            Rave accesses local audio to find and play your tracks. It does not upload your music files to Rave’s servers.
+          </p>
+        </div>
+
+        <section id="overview">
+          <h2 class="section-heading"><span class="section-number">01</span> About this policy</h2>
+          <p>
+            This Privacy Policy explains how <strong>Yode Technologies</strong> (“we,” “us,” or “our”) handles information when you use Rave Music (“Rave”). It covers information used on your device and by the services that support optional Rave features.
+          </p>
+        </section>
+
+        <section id="information">
+          <h2 class="section-heading"><span class="section-number">02</span> Information Rave uses</h2>
+          <div class="service-list">
+            <div class="service">
+              <strong>Music library and listening activity</strong>
+              <p>
+                Rave accesses audio files and related information on your device to find and play music and show track details and artwork. Settings, playlists, favorites, play counts, and listening history are stored locally on your device and are not sent to our servers for listening analytics.
+              </p>
+            </div>
+            <div class="service">
+              <strong>Google sign-in and Premium</strong>
+              <p>
+                If you sign in with Google to buy or restore Premium, Google sign-in and Supabase Auth process account information such as your email address and account identifier. Our backend processes purchase details including your account identifier and email, product, amount, currency, order references, and payment status.
+              </p>
+            </div>
+            <div class="service">
+              <strong>Online music search</strong>
+              <p>
+                When you search online, your search terms and selected country are sent to Apple’s iTunes Search API to retrieve music information and artwork. If you choose to open a result in YouTube Music, your query is sent to YouTube or the YouTube Music app.
+              </p>
+            </div>
+            <div class="service">
+              <strong>Advertising</strong>
+              <p>
+                Rave uses Google AdMob to show ads to users who have not unlocked Premium. The Google Mobile Ads SDK may collect and share an IP address, advertising or app identifiers, app and ad interactions, and diagnostic or performance information for advertising, analytics, and fraud prevention.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="use">
+          <h2 class="section-heading"><span class="section-number">03</span> How information is used</h2>
+          <p>Information is used to:</p>
+          <ul>
+            <li>Find and play music stored on your device and remember your local preferences.</li>
+            <li>Sign you in and restore a Premium purchase.</li>
+            <li>Create and verify Premium orders and maintain purchase records.</li>
+            <li>Return online music search results when you request them.</li>
+            <li>Display and measure ads for free users.</li>
+            <li>Protect and maintain the security and reliability of Rave and its services.</li>
+          </ul>
+        </section>
+
+        <section id="sharing">
+          <h2 class="section-heading"><span class="section-number">04</span> When information is shared</h2>
+          <p>We share information with service providers as needed to provide the features you choose:</p>
+          <ul>
+            <li><strong>Supabase</strong> provides authentication, database, and backend services.</li>
+            <li><strong>Google</strong> provides Google sign-in and AdMob advertising services.</li>
+            <li>
+              <strong>Pesapal</strong> processes Premium checkout and payment verification.
+              Payment details are submitted to Pesapal; Rave does not receive or store card or mobile money credentials through its own backend.
+            </li>
+            <li><strong>Apple</strong> provides music search results when you use online search.</li>
+            <li><strong>YouTube or YouTube Music</strong> receives a query when you choose to open a search there.</li>
+          </ul>
+          <p>
+            We may also disclose information when required by law or when reasonably necessary to protect users, our services, or our rights. We do not sell personal information for money.
+          </p>
+        </section>
+
+        <section id="retention">
+          <h2 class="section-heading"><span class="section-number">05</span> Storage, security, and retention</h2>
+          <p>
+            Rave’s local music library data, playlists, favorites, listening history, and preferences remain on your device unless you choose to share something using another app.
+          </p>
+          <p>
+            Account and purchase information may be retained by Supabase and Pesapal for as long as needed to provide sign-in, restore Premium, verify payments, maintain security, and meet legal or financial record-keeping obligations. Information sent to service providers uses their supported secure connections. No method of storage or transmission can be guaranteed completely secure.
+          </p>
+        </section>
+
+        <section id="choices">
+          <h2 class="section-heading"><span class="section-number">06</span> Your choices and requests</h2>
+          <p>
+            You can use Rave’s local music features without signing in. You can choose not to use online search, and you can sign out of Google from the Premium screen. Android and Google account settings provide controls for advertising identifiers and ad personalization.
+          </p>
+          <p>
+            To request access to, correction of, or deletion of account information, email
+            <a href="mailto:yodetechnologies@gmail.com">yodetechnologies@gmail.com</a>
+            from the email address associated with your Rave account. We may ask you to verify the request. Some purchase records may need to be retained for payment, accounting, security, or legal purposes.
+          </p>
+          <p>
+            Uninstalling Rave or clearing its app data removes locally stored Rave information from that device. It does not by itself delete an account or purchase records held by service providers.
+          </p>
+        </section>
+
+        <section id="children">
+          <h2 class="section-heading"><span class="section-number">07</span> Children’s privacy</h2>
+          <p>
+            Rave is not designed for children under 13. We do not knowingly ask children under 13 to create an account. If you believe a child has provided account information, please contact us at
+            <a href="mailto:yodetechnologies@gmail.com">yodetechnologies@gmail.com</a>.
+          </p>
+        </section>
+
+        <section id="international">
+          <h2 class="section-heading"><span class="section-number">08</span> International processing</h2>
+          <p>
+            Supabase, Google, Pesapal, Apple, and YouTube may process information in countries other than your own. Their processing is also subject to their respective privacy policies and safeguards.
+          </p>
+        </section>
+
+        <section id="changes">
+          <h2 class="section-heading"><span class="section-number">09</span> Changes to this policy</h2>
+          <p>
+            We may update this policy when Rave’s features or data practices change. We will update the effective date at the top of this page and provide notice in the app or on this page when appropriate.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2 class="section-heading"><span class="section-number">10</span> Contact</h2>
+          <p>For privacy questions or requests, contact:</p>
+          <p>
+            <strong>Yode Technologies</strong><br>
+            Email: <a href="mailto:yodetechnologies@gmail.com">yodetechnologies@gmail.com</a>
+          </p>
+          <p>Third-party privacy information:</p>
+          <ul>
+            <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></li>
+            <li><a href="https://supabase.com/privacy" rel="noopener noreferrer">Supabase Privacy Policy</a></li>
+            <li><a href="https://www.pesapal.com/ug/privacy-policy" rel="noopener noreferrer">Pesapal Privacy Policy</a></li>
+            <li><a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+            <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">YouTube and Google Privacy Policy</a></li>
+            <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" rel="noopener noreferrer">Google Mobile Ads SDK data disclosure</a></li>
+          </ul>
+        </section>
+
+        <p class="updated">Last updated: December 24, 2026</p>
+      </article>
+    </div>
+
+    <footer class="site-footer">
+      <span>© 2026 Yode Technologies · Rave Music</span>
+      <a href="mailto:yodetechnologies@gmail.com">Privacy contact</a>
+    </footer>
+  </main>
+</body>
+</html>
+```
